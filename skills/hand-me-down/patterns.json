@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "failure_patterns": [
+    {
+      "name": "nonzero_exit_code",
+      "category": "exit_code",
+      "regex": "(?i)(?:exit(?:ed)?\\s+(?:with\\s+)?(?:code|status)\\s*:?\\s*(?!0\\b)\\d+|return(?:ed)?\\s+code\\s+(?!0\\b)\\d+|command\\s+exited\\s+with\\s+(?:code|status)\\s+(?!0\\b)\\d+|process\\s+exited\\s+with\\s+status\\s+(?!0\\b)\\d+)"
+    },
+    {
+      "name": "python_traceback",
+      "category": "traceback",
+      "regex": "(?:Traceback \\(most recent call last\\):|\\b(?:SyntaxError|TypeError|ValueError|KeyError|AttributeError|ImportError|ModuleNotFoundError|FileNotFoundError|RuntimeError|AssertionError|IndexError|ZeroDivisionError|OSError|NameError):)"
+    },
+    {
+      "name": "js_ts_node_error",
+      "category": "traceback",
+      "regex": "(?:\\b(?:ReferenceError|RangeError|ERR_[A-Z0-9_]+):|\\bat\\s+\\S+\\s+\\([^)]+:\\d+:\\d+\\))"
+    },
+    {
+      "name": "compiler_error",
+      "category": "compiler",
+      "regex": "(?:^error\\[E\\d+\\]:|^error: could not compile|\\.go:\\d+:\\d+: |fatal error:)"
+    },
+    {
+      "name": "test_failure",
+      "category": "test_failure",
+      "regex": "(?i)(?:^FAILED\\b|\\bFAIL:\\s|\\b\\d+\\s+failed\\b|\\bFAILED \\(failures=\\d+|FAILURES!|Tests:\\s+\\d+\\s+failed|Assertion failed)"
+    },
+    {
+      "name": "linter_typecheck_failure",
+      "category": "linter_failure",
+      "regex": "(?i)(?:\\berror\\s+TS\\d+:|Found \\d+ errors?\\.|eslint.*\\d+\\s+errors?|ruff.*Found \\d+ error|mypy.*Found \\d+ errors?|Code style issues found)"
+    },
+    {
+      "name": "permission_denial",
+      "category": "permission_denied",
+      "regex": "(?i)(?:permission denied|EACCES|EPERM|operation not permitted|access is denied|approval required|user denied|tool use rejected|blocked by (?:policy|hook|permission)|requires approval|not allowed by policy)"
+    },
+    {
+      "name": "command_or_path_missing",
+      "category": "runtime_error",
+      "regex": "(?i)(?:command not found|not recognized as the name of a cmdlet|No such file or directory|ENOENT|cannot find module|Module not found)"
+    },
+    {
+      "name": "silent_structured_failure",
+      "category": "silent_failure",
+      "regex": "(?i)(?:\"(?:success|ok)\"\\s*:\\s*false|\"status\"\\s*:\\s*\"(?:error|failed|failure|denied)\")"
+    }
+  ],
+  "stall_detection": {
+    "repeated_identical_call_threshold": 2,
+    "description": "Triggers a stall when identical tool name + normalized arguments are invoked consecutively."
+  }
+}
